@@ -1,11 +1,12 @@
 const express=require('express')
 const router=express.Router()
 const customerController=require('../controllers/customerController')
+const { authMiddleware } = require('../middleware/auth')
 
-router.post('/addCustomer',customerController.createCustomer)
+router.post('/addCustomer',authMiddleware,customerController.createCustomer)
 router.get('/getCustomer',customerController.getCustomer)
-router.get('/getCustomer/:id',customerController.getById)
-router.patch('/getCustomer/:id',customerController.updateCustomer)
+router.get('/getCustomer/:id',authMiddleware,customerController.getById)
+router.patch('/getCustomer/:id',authMiddleware,customerController.updateCustomer)
 router.delete('/delCustomer/:id',customerController.deleteCustomer)
 
 
