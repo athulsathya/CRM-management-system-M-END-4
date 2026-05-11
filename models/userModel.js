@@ -6,7 +6,7 @@ const userSchema=new mongoose.Schema({
     Email:{type:String,required:true,unique:true},
     Username:{type:String,required:true,unique:true},
     Password:{type:String,required:true},
-    Usertype:{type:String,enum:['admin','seller']}
+    role:{type:String,enum:['admin','staff']}
 })
 
 const User=mongoose.model('User',userSchema)

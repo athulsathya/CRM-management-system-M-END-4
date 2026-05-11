@@ -1,13 +1,37 @@
-const express=require('express')
-const router=express.Router()
-const customerController=require('../controllers/customerController')
-const { authMiddleware } = require('../middleware/auth')
+const express = require("express");
+const router = express.Router();
+const customerController = require("../controllers/customerController");
+const { authUser } = require("../middleware/authMiddleware");
+const { authorizeRole } = require("../middleware/roleMiddleware");
 
-router.post('/addCustomer',authMiddleware,customerController.createCustomer)
-router.get('/getCustomer',customerController.getCustomer)
-router.get('/getCustomer/:id',authMiddleware,customerController.getById)
-router.patch('/getCustomer/:id',authMiddleware,customerController.updateCustomer)
-router.delete('/delCustomer/:id',customerController.deleteCustomer)
+router.post(
+  "/addCustomer",
+  authUser,
+  authorizeRole("admin"),
+  customerController.createCustomer,
+);
 
+router.get("/getCustomer", customerController.getCustomer);
 
-module.exports=router
+router.get(
+  "/getCustomer/:id",
+  authUser,
+  authorizeRole("admin"),
+  customerController.getById,
+);
+
+router.patch(
+  "/getCustomer/:id",
+  authUser,
+  authorizeRole("admin"),
+  customerController.updateCustomer,
+);
+
+router.delete(
+  "/delCustomer/:id",
+  authUser,
+  authorizeRole("admin"),
+  customerController.deleteCustomer,
+);
+
+module.exports = router;
